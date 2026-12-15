@@ -1,7 +1,7 @@
 {
     "basics": {
       "name": "Shuvam Aich",
-      "label": "Student, Developer",
+      "label": "Software Engineer in Test (SDET)",
       "picture": "https://github.com/shuvamaich.png",
       "email": "shuvamaich10@gmail.com",
       "phone": "+49 15212625317",
@@ -10,7 +10,7 @@
       "location": { "address": "St. Georgen Str. 17, Zimmer T411", "postalCode": "75175", "city": "Pforzheim", "countryCode": "Germany", "region": "Baden Württemberg" },
       "profiles": [
         { "network": "github", "username": "ShuvamAich", "url": "http://github.com/ShuvamAich" },
-        { "network": "linkedin", "username": "shuvam-aich-3495b21a3", "url": "https://www.linkedin.com/in/shuvam-aich-3495b21a3/" }
+        { "network": "linkedin", "username": "shuvamaich", "url": "https://www.linkedin.com/in/shuvamaich" }
         
       ]
     },
@@ -33,9 +33,9 @@
         "institution": "University of Stuttgart, Germany",
         "area": "Computer Science (Autonomous Systems)",
         "studyType": "M.S",
-        "startDate": "2023-10-01",
-        "endDate": "Present",
-        "courses": [ "Artificial Intelligence", "Machine Learning", "Computer Vision", "Cloud Computing", "Reinforcement Learning", "Advanced Information Management", "Information Visualization", "Software Engineering", "Embedded Systems" ]
+        "startDate": "2023-10",
+        "endDate": "2027-02",
+        "courses": [ "Master Thesis: Deception Detection in MLLMs using Structured Multimodal Prompting","Artificial Intelligence", "Machine Learning", "Computer Vision", "Cloud Computing", "Reinforcement Learning", "Advanced Information Management", "Information Visualization", "Software Engineering", "Embedded Systems" ]
       },
       {
         "institution": "St. Xavier's College (Autonomous), Kolkata, India",
