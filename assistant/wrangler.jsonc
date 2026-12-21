@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-assistant",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-21",
+  "workers_dev": true,
+  "keep_vars": true,
+  "ai": { "binding": "AI", "remote": true },
+  "ratelimits": [
+    {
+      "name": "VISITOR_LIMIT",
+      "namespace_id": "72131",
+      "simple": { "limit": 6, "period": 60 }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "TURN_LIMIT", "class_name": "DailyTurnLimit" }]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DailyTurnLimit"] }
+  ]
+}

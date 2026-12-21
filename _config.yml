@@ -25,6 +25,7 @@ exclude:
   - Gemfile.lock
   - LICENSE
   - README.md
+  - assistant
 include:
   - .nojekyll
   - _data

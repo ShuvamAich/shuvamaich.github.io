@@ -1,4 +1,10 @@
 _site/
+assistant/node_modules/
+assistant/generated/
+assistant/.wrangler/
+assistant/.dev.vars*
+assistant/test-results/
+assistant/playwright-report/
 .DS_Store
 .sass-cache/
 .jekyll-cache/

@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="{{ '/assets/assistant/panel.css' | relative_url }}">
+<script type="module" src="{{ '/assets/assistant/panel.js' | relative_url }}"></script>
+<button id="assistant-launcher" class="btn btn-primary" type="button" aria-haspopup="dialog"
+        aria-controls="assistant-panel" hidden>Ask my portfolio</button>
+<dialog id="assistant-panel" aria-labelledby="assistant-title"
+        data-page="{{ page.url | relative_url | escape }}"
+        data-catalog="{{ '/assets/assistant/catalog.json' | relative_url }}">
+  <div class="assistant-header">
+    <h2 id="assistant-title">Ask my portfolio</h2>
+    <button class="btn-close" type="button" data-assistant-close aria-label="Close assistant"></button>
+  </div>
+  <div class="assistant-body">
+    <p>Explore Shuvam’s projects, skills, experience, education, and certificates.</p>
+    <div id="assistant-suggestions" class="assistant-suggestions">
+      <button class="btn btn-outline-secondary btn-sm" type="button">Who is Shuvam?</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button">Which projects show API automation?</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button">What is Shuvam’s testing experience?</button>
+      <button class="btn btn-outline-secondary btn-sm" type="button">Open the Bruno project</button>
+    </div>
+    <div id="assistant-messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+    <p id="assistant-status" class="assistant-status" role="status"></p>
+  </div>
+  <form id="assistant-form" class="assistant-form">
+    <label for="assistant-question" class="visually-hidden">Ask about this portfolio</label>
+    <input id="assistant-question" class="form-control" type="text" maxlength="1000"
+           placeholder="Ask about this portfolio" autocomplete="off" required autofocus>
+    <button class="btn btn-primary" type="submit">Send</button>
+  </form>
+  <div class="assistant-footer">
+    <nav aria-label="Browse the portfolio" class="assistant-links">
+      <a href="{{ '/projects/' | relative_url }}">Projects</a>
+      <a href="{{ '/essays/' | relative_url }}">Certificates</a>
+      <a href="{{ '/resume.html' | relative_url }}">Résumé</a>
+    </nav>
+    <button id="assistant-clear" class="btn btn-link btn-sm" type="button">Clear conversation</button>
+  </div>
+  <p id="assistant-privacy" class="assistant-privacy" hidden>Cloudflare processes messages sent to the assistant. Please leave out personal or confidential information.</p>
+</dialog>

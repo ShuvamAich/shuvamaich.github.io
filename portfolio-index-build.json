@@ -1,0 +1,28 @@
+---
+layout: null
+---
+{
+  "siteUrl": {{ site.url | jsonify }},
+  "baseUrl": {{ site.baseurl | default: '' | jsonify }},
+  "pages": [
+    {%- assign first = true -%}
+    {%- for item in site.pages -%}
+      {%- if item.type == 'project' or item.type == 'essay' -%}
+        {%- unless item.published == false or item.draft -%}
+          {%- unless first -%},{%- endunless -%}
+          {%- assign first = false -%}
+          {
+            "id": {{ item.path | split: '/' | last | split: '.' | first | slugify | jsonify }},
+            "kind": {{ item.type | jsonify }},
+            "path": {{ item.url | jsonify }},
+            "title": {{ item.title | jsonify }},
+            "labels": {{ item.labels | jsonify }},
+            "summary": {{ item.summary | jsonify }},
+            "date": {{ item.display_date | default: item.date | jsonify }},
+            "sortDate": {{ item.sort_date | default: item.date | jsonify }}
+          }
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ]
+}
