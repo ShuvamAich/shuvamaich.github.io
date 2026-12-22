@@ -27,7 +27,7 @@ test('answers profile, education and career questions from published data withou
   await dialog.getByRole('button', { name: 'Send' }).click();
   await expect(dialog.getByText('Shuvam Aich is an ISTQB', { exact: false })).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'About Shuvam Aich' })).toHaveAttribute('href', '/#about');
-  await dialog.getByLabel(question).fill('Where did Shuvam Study?');
+  await dialog.getByLabel(question).fill("What is Shuvam's qualification?");
   await dialog.getByRole('button', { name: 'Send' }).click();
   await expect(dialog.getByText('University of Stuttgart, Germany (M.S.', { exact: false })).toBeVisible();
   await expect(dialog.getByText('Computer Science (Artificial Intelligence)', { exact: false })).toBeVisible();

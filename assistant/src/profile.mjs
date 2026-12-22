@@ -69,7 +69,8 @@ export function profileReplyFor(message, profile) {
 
   const educationSubject = /^where did (.+) (?:study|go to school|go to university|go to college)$/.exec(prompt)?.[1]
     ?? /^which (?:school|college|university) did (.+) attend$/.exec(prompt)?.[1]
-    ?? /^what is (.+)'s (?:education|educational background)$/.exec(prompt)?.[1];
+    ?? /^what (?:qualifications?|degrees?) does (.+) have$/.exec(prompt)?.[1]
+    ?? /^what (?:is|are) (.+)'s (?:education|educational background|degrees?|(?:academic )?qualifications?)$/.exec(prompt)?.[1];
   if (isOwner(educationSubject, profile.name) && profile.education?.length) {
     return { status: 'answer', blocks: profile.education.map(({ text, source }) => ({ text, sources: [source] })) };
   }
