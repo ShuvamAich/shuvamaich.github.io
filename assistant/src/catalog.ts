@@ -1,6 +1,7 @@
 import MiniSearch from 'minisearch';
 import { z } from 'zod';
 import content from '../generated/corpus.json';
+import { matchesEmployer } from './profile.mjs';
 
 const query = z.string().trim().max(160);
 const recordId = z.string().regex(/^project:[a-z0-9-]+$/).max(80);
@@ -109,10 +110,10 @@ export function lookup(call: Exclude<ToolCall, { name: 'open_project_page' }>): 
       });
     }
     case 'get_experience': {
-      const company = call.company?.toLowerCase();
+      const company = call.company;
       return pickEvidence(content.resume.experience.filter(entry =>
-        !company || entry.title.toLowerCase().includes(company)
-      ).map(entry => entry.id));
+        !company || matchesEmployer(entry.title, company) || entry.title.toLowerCase().includes(company.toLowerCase())
+      ).flatMap(entry => [entry.id, entry.id + ':cv']));
     }
     case 'get_education':
       return pickEvidence(content.resume.education.map(entry => entry.id));

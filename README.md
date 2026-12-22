@@ -25,3 +25,5 @@ To enable public inference, configure the GitHub Actions repository variable `PO
 The Worker's AI binding runs GLM-4.7-Flash and Llama Guard 3. It accepts requests from the deployed site origin, with six turns per visitor IP per minute and 30 admitted turns per UTC day. Set the Worker variable `ASSISTANT_DISABLED` to `true` to pause inference while keeping portfolio search available.
 
 The assistant reads education from the website résumé data. The optional Worker secret `PROFILE_BIRTH_DATE` accepts a date in `YYYY-MM-DD` format for answering age questions. The Worker calculates age in the Europe/Berlin time zone and returns only the age.
+
+Career summaries combine the website résumé’s roles and dates with the reviewed CV work history in `assistant/content/cv-work.md`. When the linked CV changes, update the corresponding employer sections in that file. Keep employer headings aligned with the résumé data and keep each bullet limited to a public, source-backed achievement.

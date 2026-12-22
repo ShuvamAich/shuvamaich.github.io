@@ -94,8 +94,27 @@ function render(reply) {
   const entry = line('assistant');
   paragraph(entry, reply.message);
   for (const block of reply.blocks || []) {
-    paragraph(entry, block.text);
-    links(entry, block.sources || []);
+    const section = document.createElement('section');
+    section.className = 'assistant-answer-block';
+    if (typeof block.heading === 'string' && block.heading) {
+      const heading = document.createElement('h3');
+      heading.textContent = block.heading;
+      section.append(heading);
+    }
+    paragraph(section, block.text);
+    if (Array.isArray(block.bullets) && block.bullets.length) {
+      const list = document.createElement('ul');
+      list.className = 'assistant-details';
+      for (const bullet of block.bullets) {
+        if (typeof bullet !== 'string') continue;
+        const item = document.createElement('li');
+        item.textContent = bullet;
+        list.append(item);
+      }
+      if (list.children.length) section.append(list);
+    }
+    links(section, block.sources || []);
+    entry.append(section);
   }
   if (reply.status === 'clarify' || reply.status === 'search') links(entry, reply.projects || []);
 

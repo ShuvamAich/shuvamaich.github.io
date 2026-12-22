@@ -1,5 +1,7 @@
 /** @typedef {{id: string, title: string, path: string}} Source */
-/** @typedef {{name: string, introduction: string, education: {text: string, source: Source}[], source: Source}} Profile */
+/** @typedef {{company: string, role: string, dates: string, highlights: string[], sources: Source[]}} Employer */
+/** @typedef {{name: string, introduction: string, education: {text: string, source: Source}[], experience?: Employer[], source: Source}} Profile */
+/** @typedef {{heading?: string, text: string, bullets?: string[], sources: Source[]}} ReplyBlock */
 
 /** @param {string} value */
 function normalize(value) {
@@ -16,6 +18,31 @@ function isOwner(subject, owner) {
 }
 
 /**
+ * @param {string} employer
+ * @param {string} query
+ */
+export function matchesEmployer(employer, query) {
+  const normalizeEmployer = (value) => normalize(value).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const name = normalizeEmployer(employer);
+  const candidate = normalizeEmployer(query);
+  return Boolean(candidate && (' ' + name + ' ').includes(' ' + candidate + ' '));
+}
+
+/**
+ * @param {Employer} entry
+ * @param {boolean} brief
+ * @returns {ReplyBlock}
+ */
+function employerBlock(entry, brief) {
+  return {
+    heading: entry.company,
+    text: [entry.role, entry.dates].filter(Boolean).join(' · '),
+    bullets: brief ? entry.highlights.slice(0, 1) : entry.highlights,
+    sources: entry.sources,
+  };
+}
+
+/**
  * @param {string} message
  * @param {string} owner
  */
@@ -28,12 +55,12 @@ export function isAgeQuestion(message, owner) {
 /**
  * @param {string} message
  * @param {Profile | undefined} profile
- * @returns {{ status: 'answer', blocks: { text: string, sources: Source[] }[] } | undefined}
+ * @returns {{ status: 'answer', message?: string, blocks: ReplyBlock[] } | undefined}
  */
 export function profileReplyFor(message, profile) {
   if (!profile) return;
-  const prompt = normalize(message);
-  const introSubject = /^(?:(?:can|could) you |please )?(?:who is |who's |tell me about |introduce |what (?:kind|sort|type) of engineer is )(.+)$/.exec(prompt)?.[1]
+  const prompt = normalize(message).replace(/^(?:please |(?:can|could|would) you )/, '');
+  const introSubject = /^(?:who is |who's |tell me about |introduce |what (?:kind|sort|type) of engineer is )(.+)$/.exec(prompt)?.[1]
     ?? /^what does (.+) do(?: for (?:work|a living))?$/.exec(prompt)?.[1]
     ?? /^what is (.+)'s (?:professional )?background$/.exec(prompt)?.[1];
   if (isOwner(introSubject, profile.name)) {
@@ -45,5 +72,33 @@ export function profileReplyFor(message, profile) {
     ?? /^what is (.+)'s (?:education|educational background)$/.exec(prompt)?.[1];
   if (isOwner(educationSubject, profile.name) && profile.education?.length) {
     return { status: 'answer', blocks: profile.education.map(({ text, source }) => ({ text, sources: [source] })) };
+  }
+
+  const careerSubject = /^summari[sz]e (.+)'s (?:career|work history|work experience)$/.exec(prompt)?.[1]
+    ?? /^(?:give me |show me )?(?:a )?career summary (?:for|of) (.+)$/.exec(prompt)?.[1]
+    ?? /^(?:which|what) companies has (.+) worked (?:for|at)$/.exec(prompt)?.[1]
+    ?? /^where has (.+) worked$/.exec(prompt)?.[1]
+    ?? /^(?:(?:what is|give me|show me|tell me about) )?(.+)'s (?:careers? summary|career|work history|work experience|professional experience)$/.exec(prompt)?.[1];
+  if (isOwner(careerSubject, profile.name) && profile.experience?.length) {
+    return {
+      status: 'answer', message: profile.introduction,
+      blocks: profile.experience.map(entry => employerBlock(entry, true)),
+    };
+  }
+
+  const companyQuestion = /^what (?:did|does) (.+?) (?:work on|do) at (.+)$/.exec(prompt);
+  if (companyQuestion && isOwner(companyQuestion[1], profile.name)) {
+    const matches = profile.experience?.filter(entry => matchesEmployer(entry.company, companyQuestion[2]));
+    if (matches?.length === 1) return { status: 'answer', blocks: [employerBlock(matches[0], false)] };
+  }
+
+  const comparison = /^compare (.+?)'s (?:work|experience|roles) at (.+?) and (.+)$/.exec(prompt);
+  if (comparison && isOwner(comparison[1], profile.name) && profile.experience) {
+    const first = profile.experience.filter(entry => matchesEmployer(entry.company, comparison[2]));
+    const second = profile.experience.filter(entry => matchesEmployer(entry.company, comparison[3]));
+    if (first.length === 1 && second.length === 1 && first[0] !== second[0]) {
+      const entries = profile.experience.filter(entry => entry === first[0] || entry === second[0]);
+      return { status: 'answer', blocks: entries.map(entry => employerBlock(entry, false)) };
+    }
   }
 }

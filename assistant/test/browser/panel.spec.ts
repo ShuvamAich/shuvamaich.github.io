@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('answers the portfolio owner and education questions from published data without an API request', async ({ page }) => {
+test('answers profile, education and career questions from published data without an API request', async ({ page }) => {
   let requests = 0;
   await page.route('**' + endpoint, route => {
     requests++;
@@ -30,8 +30,15 @@ test('answers the portfolio owner and education questions from published data wi
   await dialog.getByLabel(question).fill('Where did Shuvam Study?');
   await dialog.getByRole('button', { name: 'Send' }).click();
   await expect(dialog.getByText('University of Stuttgart, Germany (M.S.', { exact: false })).toBeVisible();
+  await expect(dialog.getByText('Computer Science (Artificial Intelligence)', { exact: false })).toBeVisible();
   await expect(dialog.getByText("St. Xavier's College (Autonomous), Kolkata, India (B.S.", { exact: false })).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'University of Stuttgart, Germany' })).toHaveAttribute('href', '/resume.html#education');
+  await dialog.getByLabel(question).fill('Summarize Shuvam’s career');
+  await dialog.getByRole('button', { name: 'Send' }).click();
+  await expect(dialog.getByRole('heading', { name: 'SAP SE' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Deloitte Consulting (United States-India)' })).toBeVisible();
+  await expect(dialog.getByRole('listitem').filter({ hasText: '162+ regression and smoke test scenarios' })).toBeVisible();
+  await expect(dialog.getByRole('link', { name: /CV PDF/ }).first()).toHaveAttribute('href', '/resume.html#download-cv');
   expect(requests).toBe(0);
 });
 

@@ -11,6 +11,7 @@ const site = resolve(process.env.JEKYLL_DESTINATION || resolve(root, '_site'));
 const manifestPath = resolve(site, 'portfolio-index-build.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const bio = JSON.parse(await readFile(resolve(root, '_data/bio.json'), 'utf8'));
+const cvWork = await readFile(new URL('./content/cv-work.md', import.meta.url), 'utf8');
 const origin = new URL(manifest.siteUrl).origin;
 const base = manifest.baseUrl.replace(/\/$/, '');
 const emailPattern = /\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi;
@@ -66,10 +67,10 @@ const introduction = firstSentence && /^an?\s/i.test(firstSentence)
   ? name + ' is ' + firstSentence.replace(/^A/i, 'a')
   : [name + ' — ' + label + '.', firstSentence].filter(Boolean).join(' ');
 const profile = {
-  name, introduction, education: [],
+  name, introduction, education: [], experience: [],
   source: { id: 'profile:about', title: 'About ' + name, path: base + '/#about' },
 };
-addEvidence({ ...profile.source, text: [name, label, bioSummary].filter(Boolean).join('\n') });
+addEvidence({ ...profile.source, text: ['# ' + name, '**Role** ' + label, bioSummary].filter(Boolean).join('\n\n') });
 
 for (const item of manifest.pages) {
   if (!/^[a-z0-9-]+$/.test(item.id)) throw new Error('Invalid portfolio record ID.');
@@ -112,24 +113,67 @@ function resumeEntry(kind, title, text, keywords = []) {
   return source;
 }
 for (const kind of Object.keys(resume)) await checkAnchor('/resume.html', kind);
+await checkAnchor('/resume.html', 'download-cv');
+
+const cvHighlightsByCompany = new Map();
+for (const section of cvWork.split(/^## /m).slice(1)) {
+  const [heading, ...lines] = section.trim().split(/\r?\n/);
+  const company = clean(heading);
+  const facts = lines.map(line => line.trim()).filter(Boolean);
+  if (!company || !facts.length || facts.some(line => !line.startsWith('- ')) || cvHighlightsByCompany.has(company)) {
+    throw new Error('Invalid employer section in the curated CV work history.');
+  }
+  cvHighlightsByCompany.set(company, facts.map(line => clean(line.slice(2))));
+}
+
+const dateLabel = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+function displayWorkDate(value) {
+  if (/^\d{4}-\d{2}(?:-\d{2})?$/.test(value)) {
+    return dateLabel.format(new Date(value.slice(0, 7) + '-01T00:00:00Z'));
+  }
+  return value;
+}
 
 for (const entry of bio.skills || []) {
   const keywords = (entry.keywords || []).map(clean);
   resumeEntry('skills', clean(entry.name), keywords.join(', '), keywords);
 }
-for (const entry of bio.work || []) {
+const work = [...(bio.work || [])].sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || ''), 'en'));
+for (const entry of work) {
   const company = clean(entry.company);
-  const dates = [entry.startDate, entry.endDate].map(clean).filter(Boolean).join(' to ');
-  const text = [entry.position, dates, entry.summary, ...(entry.highlights || [])].map(clean).filter(Boolean).join('\n');
-  resumeEntry('experience', company, company + '\n' + text);
+  const position = clean(entry.position);
+  const focus = clean(entry.summary);
+  const dates = [entry.startDate, entry.endDate].map(clean).filter(Boolean);
+  const portfolioHighlights = (entry.highlights || []).map(clean).filter(Boolean);
+  const text = [
+    '## ' + company,
+    position && '**Role** ' + position,
+    dates.length && '**Dates** ' + dates.join(' to '),
+    focus && '**Focus** ' + focus,
+    ...portfolioHighlights.map(highlight => '- ' + highlight),
+  ].filter(Boolean).join('\n');
+  const source = resumeEntry('experience', company, text);
+  const cvHighlights = cvHighlightsByCompany.get(company);
+  const sources = [source];
+  if (cvHighlights) {
+    const cvSource = { id: source.id + ':cv', title: 'CV PDF · Work experience, p. 1', path: base + '/resume.html#download-cv' };
+    addEvidence({ ...cvSource, text: ['## ' + company, ...cvHighlights.map(fact => '- ' + fact)].join('\n') });
+    sources.push(cvSource);
+    cvHighlightsByCompany.delete(company);
+  }
+  const label = /\b(?:engineer|analyst|lead)\b/i.test(focus) ? [position, focus].filter(Boolean).join(' · ') : position;
+  const highlights = cvHighlights || (portfolioHighlights.length ? portfolioHighlights : [focus].filter(Boolean));
+  profile.experience.push({ company, role: label, dates: dates.map(displayWorkDate).join(' to '), highlights, sources });
 }
+if (cvHighlightsByCompany.size) throw new Error('CV employer headings must match the website résumé.');
 for (const entry of bio.education || []) {
   const institution = clean(entry.institution);
   const degree = clean(entry.studyType);
   const area = clean(entry.area);
   const dates = [entry.startDate, entry.endDate].map(clean).filter(Boolean).join(' to ');
-  const text = [degree, area, dates, ...(entry.courses || []).map(clean)].filter(Boolean).join('\n');
-  const source = resumeEntry('education', institution, institution + '\n' + text);
+  const text = ['## ' + institution, degree, area, dates, ...(entry.courses || []).map(course => '- ' + clean(course))]
+    .filter(Boolean).join('\n');
+  const source = resumeEntry('education', institution, text);
   const displayDegree = /^[A-Z](?:\.[A-Z])+$/.test(degree) ? degree + '.' : degree;
   const program = [displayDegree, area].filter(Boolean).join(' in ');
   profile.education.push({ text: program ? institution + ' (' + program + ')' : institution, source });
