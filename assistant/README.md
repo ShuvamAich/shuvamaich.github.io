@@ -4,6 +4,7 @@ The assistant helps recruiters and technical reviewers explore Shuvam Aich’s p
 
 - [Architecture](#architecture)
 - [Data and retrieval](#data-and-retrieval)
+  - [How MiniSearch fits into RAG](#how-minisearch-fits-into-rag)
 - [Agentic workflow](#agentic-workflow)
 - [Guardrails and privacy](#guardrails-and-privacy)
 - [Problems encountered and resolutions](#problems-encountered-and-resolutions)
@@ -77,7 +78,19 @@ The PDF link is a visitor citation and an editorial source. A maintainer updates
 | `search_certificates(query?)` | Searches indexed certificate pages or returns a short list when the query is empty. |
 | `open_project_page(id)` | Resolves a canonical project route from a known ID. The browser presents the action as a clickable link after the request and target are verified. |
 
-This is lexical retrieval-augmented generation (RAG). MiniSearch gives greater weight to titles and labels, then summaries and page text. Normalization, fuzzy matching, prefix matching, and aliases such as `TTS` help with names, abbreviations, and spelling variation. The browser fallback uses a separate, smaller keyword matcher over public titles, labels, and summaries.
+### How MiniSearch fits into RAG
+
+**Retrieval-augmented generation (RAG)** is the workflow of finding relevant evidence, giving that evidence to a language model, and generating an answer from it. **MiniSearch** handles part of the retrieval step. It ranks projects and certificates by matching words in titles, labels, summaries, and page content. Normalization, fuzzy matching, prefix matching, and aliases such as `TTS` help with names, abbreviations, and spelling variation.
+
+The assistant’s model-backed path combines **lexical search and structured lookups**:
+
+1. **Retrieve.** For a question linking the public Bruno project to Mercedes-Benz, the agent can use `search_projects` to find Bruno, `get_project_details` to read relevant sections, and `get_experience` to retrieve the employer’s CV and résumé records.
+2. **Augment.** The Worker passes the selected passages and their evidence IDs to Gemma alongside the question. These passages supply the facts needed for this particular answer.
+3. **Generate and verify.** Gemma explains the documented overlap in REST API testing. The Worker validates the citations and checks the draft before showing the answer with links to the CV and project. See the [worked example](#worked-example) for the click-to-open flow.
+
+This is **lexical RAG with structured lookups**. Embeddings and vector indexes are optional retrieval methods that can help find relevant passages when a question and its source share few words. The current index suits this small portfolio because questions often contain distinctive terms such as `Bruno`, `Playwright`, or an employer name.
+
+A direct answer to “Where did Shuvam study?” reads the structured education fields and renders them with citations. The browser’s search fallback ranks public titles, labels, and summaries and shows matching pages. Both paths finish without model generation.
 
 ### Design decisions
 
