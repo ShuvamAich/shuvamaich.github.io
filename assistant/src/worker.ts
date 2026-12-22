@@ -11,7 +11,7 @@ interface Env {
   PROFILE_BIRTH_DATE?: string;
 }
 
-const dailyLimit = 30;
+const dailyLimit = 60;
 const bodyLimit = 4096;
 const assistantModel = '@cf/google/gemma-4-26b-a4b-it';
 const guardModel = '@cf/meta/llama-guard-3-8b';

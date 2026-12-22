@@ -152,7 +152,7 @@ When the backend returns `stale`, `limited`, or `unavailable`, the panel offers 
 | Tool isolation | The Worker validates model-proposed calls against strict, named schemas and executes only catalog operations. Arbitrary URLs, shell commands, code execution, and writes to the portfolio are outside the tool surface. A recognized arguments wrapper can be normalized, after which the same schema still applies. |
 | Evidence and output | Citation IDs must refer to retrieved evidence. Checks reject suspicious markup, inline URLs, common code patterns, email or phone-like text, and unsupported numbers. Model-generated blocks must also pass the semantic reviewer and output moderation. |
 | Navigation and rendering | A project action requires explicit request wording, a valid project ID, and review of the target. The browser checks links against catalog paths on the site and renders copy as text using DOM APIs. Navigation happens through a visitor click. |
-| Usage and deadlines | The API applies six requests per visitor IP per minute. A shared Durable Object admits 30 model-backed turns per UTC day. The Worker uses a 20-second inference deadline measured from request start. The browser sets a 22-second request timeout. |
+| Usage and deadlines | The API applies six requests per visitor IP per minute. A shared Durable Object admits 60 model-backed turns per UTC day. The Worker uses a 20-second inference deadline measured from request start. The browser sets a 22-second request timeout. |
 
 Email and phone patterns are redacted before model-backed processing. Cloudflare processes the submitted text. The application logs outcomes, elapsed time, and failed inference stages without including request text. Gemma requests set `store: false`. These controls reduce risk, and heuristic filters and model judgments can still miss a subtle injection or reject a legitimate request. Regression tests cover known failure cases.
 
@@ -215,7 +215,7 @@ For a manual Worker release, use the corpus built for the published Pages snapsh
 
 When diagnosing a refresh message, compare the public catalog version with the Worker corpus version and check whether the Worker deploy job ran. For `503 unavailable`, inspect the Worker’s elapsed time and failed inference-stage logs. For `200 unavailable`, look for an invalid model response, disallowed tool call, or verification failure. A lack of evidence should produce `no_evidence` rather than a refresh message.
 
-Workers AI gives accounts 10,000 free Neurons per UTC day, and Gemma 4 26B is available on the Free plan. The assistant’s 30-turn application cap is separate from billing. A turn can invoke the models several times, and other Workers AI activity can draw from the account allowance. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Model availability](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/)
+Workers AI gives accounts 10,000 free Neurons per UTC day, and Gemma 4 26B is available on the Free plan. The assistant’s 60-turn application cap is separate from billing. A turn can invoke the models several times, and other Workers AI activity can draw from the account allowance. [Workers AI pricing](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Model availability](https://developers.cloudflare.com/changelog/post/2026-07-28-models-require-workers-paid/)
 
 ## Improvements
 
