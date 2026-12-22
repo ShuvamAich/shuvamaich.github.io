@@ -5,15 +5,16 @@ import { matchesEmployer } from './profile.mjs';
 
 const query = z.string().trim().max(160);
 const recordId = z.string().regex(/^project:[a-z0-9-]+$/).max(80);
+export const openProjectCall = z.strictObject({ name: z.literal('open_project_page'), id: recordId });
 export const toolCall = z.discriminatedUnion('name', [
   z.strictObject({ name: z.literal('search_projects'), query }),
   z.strictObject({ name: z.literal('get_project_details'), id: recordId, focus: query.optional() }),
   z.strictObject({ name: z.literal('get_profile') }),
   z.strictObject({ name: z.literal('get_skills'), query: query.optional() }),
-  z.strictObject({ name: z.literal('get_experience'), company: query.optional() }),
+  z.strictObject({ name: z.literal('get_experience'), company: query.optional(), focus: query.optional() }),
   z.strictObject({ name: z.literal('get_education') }),
   z.strictObject({ name: z.literal('search_certificates'), query: query.optional() }),
-  z.strictObject({ name: z.literal('open_project_page'), id: recordId }),
+  openProjectCall,
 ]);
 export type ToolCall = z.infer<typeof toolCall>;
 
@@ -77,14 +78,16 @@ function pickEvidence(ids: string[]) {
   });
 }
 
+function scoreMatch(text: string, terms: Set<string>) {
+  const tokens = new Set(words(text));
+  return [...terms].filter(term => tokens.has(term)).length;
+}
+
 function details(record: Record, focus: string) {
   const [summary, ...sections] = pickEvidence(record.evidenceIds);
   const terms = new Set(words(focus));
-  const ranked = sections.map(section => {
-    const tokens = new Set(words(section.text));
-    const score = [...terms].filter(term => tokens.has(term)).length;
-    return { section, score };
-  }).sort((a, b) => b.score - a.score);
+  const ranked = sections.map(section => ({ section, score: scoreMatch(section.text, terms) }))
+    .sort((a, b) => b.score - a.score);
   return [summary, ...ranked.slice(0, 3).map(result => result.section)].filter(Boolean);
 }
 
@@ -111,9 +114,14 @@ export function lookup(call: Exclude<ToolCall, { name: 'open_project_page' }>): 
     }
     case 'get_experience': {
       const company = call.company;
-      return pickEvidence(content.resume.experience.filter(entry =>
+      const employers = content.resume.experience.filter(entry =>
         !company || matchesEmployer(entry.title, company) || entry.title.toLowerCase().includes(company.toLowerCase())
-      ).flatMap(entry => [entry.id, entry.id + ':cv']));
+      ).map(entry => pickEvidence([entry.id, entry.id + ':cv']));
+      const terms = new Set(words(call.focus || ''));
+      if (company || !terms.size) return employers.flat();
+      return employers.map(entries => ({ entries, score: scoreMatch(entries.map(entry => entry.text).join(' '), terms) }))
+        .filter(result => result.score > 0).sort((a, b) => b.score - a.score)
+        .slice(0, 3).flatMap(result => result.entries);
     }
     case 'get_education':
       return pickEvidence(content.resume.education.map(entry => entry.id));

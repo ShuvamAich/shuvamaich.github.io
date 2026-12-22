@@ -67,6 +67,18 @@ export function profileReplyFor(message, profile) {
     return { status: 'answer', blocks: [{ text: profile.introduction, sources: [profile.source] }] };
   }
 
+  const experienceSubject = /^how (?:many years of|much) (?:total )?(?:(?:professional|work) )?experience does (.+) have$/.exec(prompt)?.[1]
+    ?? /^what is (.+)'s total (?:years of )?(?:(?:professional|work) )?experience$/.exec(prompt)?.[1];
+  if (isOwner(experienceSubject, profile.name)) {
+    const duration = /\bwith ([\w.-]+(?: [\w.-]+)? years? of experience)\b/i.exec(profile.introduction)?.[1];
+    if (duration) {
+      return {
+        status: 'answer',
+        blocks: [{ text: 'According to his portfolio, ' + profile.name + ' has ' + duration + '.', sources: [profile.source] }],
+      };
+    }
+  }
+
   const educationSubject = /^where did (.+) (?:study|go to school|go to university|go to college)$/.exec(prompt)?.[1]
     ?? /^which (?:school|college|university) did (.+) attend$/.exec(prompt)?.[1]
     ?? /^what (?:qualifications?|degrees?) does (.+) have$/.exec(prompt)?.[1]

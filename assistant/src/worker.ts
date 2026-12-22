@@ -13,7 +13,7 @@ interface Env {
 
 const dailyLimit = 30;
 const bodyLimit = 4096;
-const assistantModel = '@cf/zai-org/glm-4.7-flash';
+const assistantModel = '@cf/google/gemma-4-26b-a4b-it';
 const guardModel = '@cf/meta/llama-guard-3-8b';
 
 export class DailyTurnLimit extends DurableObject<Env> {
@@ -38,7 +38,8 @@ function responseText(result: unknown): string {
 }
 
 function cloudModel(ai: Ai, deadline: number): Model {
-  async function withinDeadline<T>(run: () => Promise<T>): Promise<T> {
+  async function withinDeadline<T>(stage: string, run: () => Promise<T>): Promise<T> {
+    const started = Date.now();
     const remaining = deadline - Date.now();
     if (remaining <= 0) throw new Error('inference deadline');
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -49,28 +50,33 @@ function cloudModel(ai: Ai, deadline: number): Model {
           timer = setTimeout(() => reject(new Error('inference deadline')), remaining);
         }),
       ]);
+    } catch (error) {
+      console.warn('portfolio_inference_failed', { stage, ms: Date.now() - started });
+      throw error;
     } finally {
       if (timer !== undefined) clearTimeout(timer);
     }
   }
 
   return {
-    async json(instructions, data) {
-      const result = await withinDeadline(() => ai.run(assistantModel, {
+    async json(instructions, data, { name, schema, maxTokens }) {
+      const result = await withinDeadline(name, () => ai.run(assistantModel, {
         messages: [{ role: 'system', content: instructions }, { role: 'user', content: JSON.stringify(data) }],
-        response_format: { type: 'json_object' },
+        response_format: { type: 'json_schema', json_schema: { name, strict: true, schema } },
         chat_template_kwargs: { enable_thinking: false },
         temperature: 0.1,
-        max_completion_tokens: 700,
+        max_completion_tokens: maxTokens,
         store: false,
         stream: false,
       }));
+      if (result && typeof result === 'object' && 'response' in result &&
+          result.response && typeof result.response === 'object') return result.response;
       const raw = responseText(result).trim();
       if (!raw || raw.length > 10_000) throw new Error('invalid model response');
       return JSON.parse(raw);
     },
     async safe(messages) {
-      const result = await withinDeadline(() => ai.run(guardModel, { messages, max_tokens: 32, temperature: 0 }));
+      const result = await withinDeadline('moderation', () => ai.run(guardModel, { messages, max_tokens: 32, temperature: 0 }));
       return responseText(result).trim().toLowerCase() === 'safe';
     },
   };
