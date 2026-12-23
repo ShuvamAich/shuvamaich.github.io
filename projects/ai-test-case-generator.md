@@ -41,3 +41,5 @@ The workflow can process a single ticket or poll an issue tracker. It can post t
 | Shipping charge below the threshold | Put $49.99 of eligible items in the cart and select standard shipping at checkout. | The configured standard shipping charge applies. |
 
 The two cases check the exact threshold and the nearest price below it. A reviewer can add cases for discounts or excluded items once the ticket defines how those affect eligibility.
+
+[View the project README on GitHub](https://github.com/ShuvamAich/qa-agent-poc/blob/main/README.md)
