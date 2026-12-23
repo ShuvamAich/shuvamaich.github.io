@@ -1,0 +1,373 @@
+{
+  "reviewed_on": "2026-12-23",
+  "experience": [
+    {
+      "id": "sap",
+      "company": "SAP SE",
+      "highlights": [
+        "Worked as a backend automation engineer within Training Systems Delivery."
+      ]
+    },
+    {
+      "id": "mercedes-benz",
+      "company": "Mercedes Benz Tech Innovation GmbH",
+      "highlights": [
+        "Implemented encryption for test data in the Vehicle Booking System.",
+        "Integrated GitHub Copilot, TestCraft, and Kusho AI into the failure-log triage workflow."
+      ]
+    },
+    {
+      "id": "allianz",
+      "company": "Allianz Technology SE",
+      "highlights": [
+        "Automated the multifactor authentication workflow for the Customer Identity and Access Management portal."
+      ]
+    },
+    {
+      "id": "deloitte",
+      "company": "Deloitte Consulting (United States-India)",
+      "highlights": [
+        "Coordinated QA activities in Rally and worked on front-end user stories for the Ford Motor Company project."
+      ]
+    },
+    {
+      "id": "purayan",
+      "company": "Purayan",
+      "highlights": [
+        "Worked with HTML, CSS, and JavaScript for web development and Filmora for video editing."
+      ]
+    },
+    {
+      "id": "decathlon",
+      "company": "Decathlon",
+      "role": "Sports Influencer",
+      "dates": "Aug 2019 to Aug 2020",
+      "highlights": [
+        "Monitored social media for industry trends and promoted basketball in Kolkata."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "goethe-institut-indien",
+      "institution": "Goethe Institut Indien",
+      "qualification": "GOETHE-ZERTIFIKAT A1",
+      "dates": "Jun 2022 to Oct 2022"
+    },
+    {
+      "id": "delhi-public-school-ruby-park",
+      "institution": "Delhi Public School, Ruby Park",
+      "qualification": "+2",
+      "dates": "2016 to 2018"
+    },
+    {
+      "id": "south-point-high-school-kolkata",
+      "institution": "South Point High School, Kolkata",
+      "qualification": "Secondary",
+      "dates": "2004 to 2016"
+    }
+  ],
+  "skills": [
+    "n8n",
+    "LangGraph",
+    "LangChain",
+    "Agentic Workflows",
+    "Prompt Engineering",
+    "Probing LLM",
+    "Large Language Models (LLM)",
+    "AI Agents",
+    "Test Engineering",
+    "Regression Testing",
+    "Integration Testing",
+    "Test Planning",
+    "Test Strategy",
+    "SAP Products",
+    "Cloud Application Development",
+    "Continuous Integration and Continuous Delivery (CI/CD)",
+    "Scientific Research",
+    "Microsoft Azure",
+    "Computer Vision",
+    "Reinforcement Learning",
+    "Artificial Intelligence (AI)",
+    "Distributed Systems",
+    "Embedded Systems",
+    "Information Visualization",
+    "XML",
+    "Information Management",
+    "TestRail",
+    "GitHub Actions",
+    "Black Box Testing",
+    "White Box Testing",
+    "Static Testing",
+    "DevOps",
+    "Confluence",
+    "Rally",
+    "Agile Methodologies",
+    "Robotic Process Automation (RPA)",
+    "Web Development",
+    "German as a Foreign Language",
+    "Data Analysis",
+    "Machine Learning",
+    "Sentiment Analysis",
+    "Image Processing",
+    "Neural Networks",
+    "Graphic Design",
+    "Video Editing",
+    "C++",
+    "C (Programming Language)",
+    "MySQL",
+    "Database Management System (DBMS)",
+    "Agile Testing",
+    "LambdaTest"
+  ],
+  "certifications": [
+    {
+      "id": "sap-certified-joule-studio-developer",
+      "title": "SAP Certified - Joule Studio Developer",
+      "issuer": "SAP",
+      "issued": "Nov 2026",
+      "expires": "Nov 2027"
+    },
+    {
+      "id": "testmu-ai-software-testing-professional-certificate",
+      "title": "TestMu AI Software Testing Professional Certificate",
+      "issuer": "TestMu AI",
+      "issued": "Aug 2026"
+    },
+    {
+      "id": "testmu-ai-test-automation-professional-certificate",
+      "title": "TestMu AI Test Automation Professional Certificate",
+      "issuer": "TestMu AI",
+      "issued": "Aug 2026"
+    },
+    {
+      "id": "discovering-sap-business-technology-platform-course-completion",
+      "title": "Discovering SAP Business Technology Platform - Course Completion",
+      "issuer": "SAP",
+      "issued": "Jun 2026"
+    },
+    {
+      "id": "positioning-sap-business-technology-platform-course-completion",
+      "title": "Positioning SAP Business Technology Platform - Course Completion",
+      "issuer": "SAP",
+      "issued": "Jun 2026"
+    },
+    {
+      "id": "sap-certified-positioning-sap-business-technology-platform-as-part-o",
+      "title": "SAP Certified - Positioning SAP Business Technology Platform as Part of SAP Business Suite",
+      "issuer": "SAP",
+      "issued": "Jun 2026",
+      "expires": "Jun 2027"
+    },
+    {
+      "id": "certificate-of-completion-claude-101",
+      "title": "Certificate of completion: Claude 101",
+      "issuer": "Anthropic",
+      "issued": "May 2026"
+    },
+    {
+      "id": "introduction-to-containers",
+      "title": "Introduction to Containers",
+      "issuer": "AWS Training Online",
+      "issued": "Mar 2025"
+    },
+    {
+      "id": "rpa-basics-and-introduction-to-uipath",
+      "title": "RPA Basics and Introduction to UiPath",
+      "issuer": "UiPath",
+      "issued": "Apr 2023"
+    },
+    {
+      "id": "idp-ielts-academic-module-band-7-5",
+      "title": "IDP IELTS: Academic Module (Band: 7.5)",
+      "issuer": "IELTS Official",
+      "issued": "Jan 2023"
+    },
+    {
+      "id": "design-thinking",
+      "title": "Design Thinking",
+      "issuer": "NASBA",
+      "issued": "Feb 2022"
+    },
+    {
+      "id": "reactjs",
+      "title": "ReactJS",
+      "issuer": "LinkedIn",
+      "issued": "Nov 2021"
+    },
+    {
+      "id": "ux-design-thinking",
+      "title": "UX & Design Thinking",
+      "issuer": "Udemy",
+      "issued": "Oct 2021"
+    },
+    {
+      "id": "api-and-web-service-introduction",
+      "title": "API and Web Service Introduction",
+      "issuer": "Udemy",
+      "issued": "Sep 2021"
+    },
+    {
+      "id": "api-testing-foundations",
+      "title": "API Testing Foundations",
+      "issuer": "LinkedIn",
+      "issued": "Sep 2021"
+    },
+    {
+      "id": "business-analyst-software-testing-processes-techniques",
+      "title": "Business Analyst: Software Testing Processes & Techniques",
+      "issuer": "Udemy",
+      "issued": "Sep 2021"
+    },
+    {
+      "id": "business-development-foundations",
+      "title": "Business Development Foundations",
+      "issuer": "LinkedIn",
+      "issued": "Sep 2021"
+    },
+    {
+      "id": "efset-english-certificate-75-100-c2-proficient",
+      "title": "EFSET English Certificate 75/100 (C2 Proficient)",
+      "issuer": "EF Standard English Test (EF SET)",
+      "issued": "Sep 2021"
+    },
+    {
+      "id": "tweet-emotion-and-recognition-using-tensorflow",
+      "title": "Tweet Emotion and Recognition using Tensorflow",
+      "issuer": "Coursera",
+      "issued": "Jul 2021"
+    },
+    {
+      "id": "certificate-program-in-cybersecurity-with-python",
+      "title": "Certificate Program in Cybersecurity with Python",
+      "issuer": "ShapeAI",
+      "issued": "Jun 2021"
+    },
+    {
+      "id": "certificate-of-completion-backend-web-dev-using-nodejs",
+      "title": "Certificate of Completion - Backend Web Dev using NodeJS",
+      "issuer": "Developer Student Clubs BIT Mesra",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-of-completion-basic-web-development",
+      "title": "Certificate of Completion - Basic Web Development",
+      "issuer": "ShapeAI",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-of-participation",
+      "title": "Certificate of Participation",
+      "issuer": "GUVI Geek Networks, IITM Research Park",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-program-in-backend-web-development-with-node-js",
+      "title": "Certificate Program in Backend Web Development with Node.js",
+      "issuer": "ShapeAI",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-program-in-flask-api",
+      "title": "Certificate Program in Flask API",
+      "issuer": "LetsUpgrade",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-program-in-javascript-programming",
+      "title": "Certificate Program in Javascript Programming",
+      "issuer": "LetsUpgrade",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-program-in-python-and-deep-learning",
+      "title": "Certificate Program in Python and Deep Learning",
+      "issuer": "Developer Student Clubs BIT Mesra",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-program-in-python-programming",
+      "title": "Certificate Program in Python Programming",
+      "issuer": "LetsUpgrade",
+      "issued": "May 2021"
+    },
+    {
+      "id": "certificate-program-in-react",
+      "title": "Certificate Program in React",
+      "issuer": "LetsUpgrade",
+      "issued": "May 2021"
+    },
+    {
+      "id": "introduction-to-intel-distribution-of-openvinotm-toolkit-for-compute",
+      "title": "Introduction to Intel® Distribution of OpenVINO™ toolkit for Computer Vision Applications",
+      "issuer": "Intel Corporation",
+      "issued": "May 2021"
+    },
+    {
+      "id": "python-and-deep-learning",
+      "title": "Python and Deep Learning",
+      "issuer": "ShapeAI",
+      "issued": "May 2021"
+    },
+    {
+      "id": "python-and-data-analytics",
+      "title": "Python and Data Analytics",
+      "issuer": "ShapeAI",
+      "issued": "Apr 2021"
+    },
+    {
+      "id": "python-and-data-visualisation",
+      "title": "Python and Data Visualisation",
+      "issuer": "ShapeAI",
+      "issued": "Apr 2021"
+    },
+    {
+      "id": "certificate-program-in-artificial-intelligence-and-machine-learning",
+      "title": "Certificate Program in Artificial Intelligence and Machine Learning",
+      "issuer": "LetsUpgrade",
+      "issued": "Feb 2021"
+    },
+    {
+      "id": "certificate-program-in-data-structures-and-algorithms",
+      "title": "Certificate Program in Data Structures and Algorithms",
+      "issuer": "LetsUpgrade",
+      "issued": "Feb 2021"
+    },
+    {
+      "id": "complete-sql-bootcamp-with-mysql-php-python",
+      "title": "Complete SQL Bootcamp with MySQL, PHP & Python",
+      "issuer": "Udemy",
+      "issued": "Dec 2020"
+    },
+    {
+      "id": "crash-course-on-python",
+      "title": "Crash Course on Python",
+      "issuer": "Google",
+      "issued": "Oct 2020"
+    },
+    {
+      "id": "deep-learning-with-neural-networks",
+      "title": "Deep Learning with Neural Networks",
+      "issuer": "deeplearning.ai",
+      "issued": "Oct 2020"
+    },
+    {
+      "id": "python-basic",
+      "title": "Python (Basic)",
+      "issuer": "HackerRank",
+      "issued": "Oct 2020"
+    },
+    {
+      "id": "sentiment-analysis",
+      "title": "Sentiment Analysis",
+      "issuer": "Coding Blocks",
+      "issued": "Oct 2020"
+    },
+    {
+      "id": "machine-learning",
+      "title": "Machine Learning",
+      "issuer": "Google",
+      "issued": "Sep 2019"
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const site = resolve(process.env.JEKYLL_DESTINATION || resolve(root, '_site'));
 const manifestPath = resolve(site, 'portfolio-index-build.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 const bio = JSON.parse(await readFile(resolve(root, '_data/bio.json'), 'utf8'));
+const linkedin = JSON.parse(await readFile(resolve(root, '_data/linkedin.json'), 'utf8'));
 const cvWork = await readFile(new URL('./content/cv-work.md', import.meta.url), 'utf8');
 const origin = new URL(manifest.siteUrl).origin;
 const base = manifest.baseUrl.replace(/\/$/, '');
@@ -54,6 +55,14 @@ const evidenceMap = new Map();
 function addEvidence(entry) {
   evidence.push(entry);
   evidenceMap.set(entry.id, entry);
+}
+
+const linkedinPath = '/linkedin-profile.html';
+async function addLinkedInEvidence(id, title, anchor, text) {
+  await checkAnchor(linkedinPath, anchor);
+  const source = { id, title: 'LinkedIn · ' + title, path: base + linkedinPath + '#' + anchor };
+  addEvidence({ ...source, text });
+  return source;
 }
 
 await checkAnchor('/', 'about');
@@ -138,6 +147,12 @@ for (const entry of bio.skills || []) {
   const keywords = (entry.keywords || []).map(clean);
   resumeEntry('skills', clean(entry.name), keywords.join(', '), keywords);
 }
+const linkedinSkills = linkedin.skills.map(clean);
+const linkedinSkillsId = 'skills:linkedin';
+await addLinkedInEvidence(linkedinSkillsId, 'Skills', 'linkedin-skills', linkedinSkills.join(', '));
+resume.skills.push({ id: linkedinSkillsId, title: 'Skills listed on LinkedIn', keywords: linkedinSkills });
+
+const linkedinWork = new Map(linkedin.experience.map(entry => [clean(entry.company), entry]));
 const work = [...(bio.work || [])].sort((a, b) => String(b.startDate || '').localeCompare(String(a.startDate || ''), 'en'));
 for (const entry of work) {
   const company = clean(entry.company);
@@ -161,11 +176,30 @@ for (const entry of work) {
     sources.push(cvSource);
     cvHighlightsByCompany.delete(company);
   }
+  const linkedinEntry = linkedinWork.get(company);
+  const linkedinHighlights = linkedinEntry?.highlights.map(clean) || [];
+  if (linkedinEntry) {
+    sources.push(await addLinkedInEvidence(source.id + ':linkedin', company, 'experience-' + linkedinEntry.id,
+      ['## ' + company, ...linkedinHighlights.map(fact => '- ' + fact)].join('\n')));
+    linkedinWork.delete(company);
+  }
   const label = /\b(?:engineer|analyst|lead)\b/i.test(focus) ? [position, focus].filter(Boolean).join(' · ') : position;
   const highlights = cvHighlights || (portfolioHighlights.length ? portfolioHighlights : [focus].filter(Boolean));
-  profile.experience.push({ company, role: label, dates: dates.map(displayWorkDate).join(' to '), highlights, sources });
+  profile.experience.push({ company, role: label, dates: dates.map(displayWorkDate).join(' to '),
+    highlights: [...highlights, ...linkedinHighlights], sources });
 }
 if (cvHighlightsByCompany.size) throw new Error('CV employer headings must match the website résumé.');
+for (const [company, entry] of linkedinWork) {
+  const role = clean(entry.role);
+  const dates = clean(entry.dates);
+  if (!role || !dates) throw new Error('A LinkedIn-only role needs a title and dates.');
+  const highlights = entry.highlights.map(clean);
+  const id = 'experience:linkedin-' + entry.id;
+  const source = await addLinkedInEvidence(id, company, 'experience-' + entry.id,
+    ['## ' + company, role, dates, ...highlights.map(fact => '- ' + fact)].join('\n'));
+  resume.experience.push({ id, title: company, keywords: [] });
+  profile.experience.push({ company, role, dates, highlights, sources: [source] });
+}
 for (const entry of bio.education || []) {
   const institution = clean(entry.institution);
   const degree = clean(entry.studyType);
@@ -177,6 +211,27 @@ for (const entry of bio.education || []) {
   const displayDegree = /^[A-Z](?:\.[A-Z])+$/.test(degree) ? degree + '.' : degree;
   const program = [displayDegree, area].filter(Boolean).join(' in ');
   profile.education.push({ text: program ? institution + ' (' + program + ')' : institution, source });
+}
+for (const entry of linkedin.education) {
+  const title = clean(entry.institution);
+  const id = 'education:linkedin-' + entry.id;
+  await addLinkedInEvidence(id, title, 'education-' + entry.id,
+    [title, clean(entry.qualification), clean(entry.dates)].join('\n'));
+  resume.education.push({ id, title, keywords: [] });
+}
+for (const entry of linkedin.certifications) {
+  const id = 'certificate:linkedin-' + entry.id;
+  const title = clean(entry.title);
+  const issuer = clean(entry.issuer);
+  const date = clean(entry.issued);
+  const expires = clean(entry.expires);
+  const summary = ['Listed on LinkedIn.', issuer && 'Issuer ' + issuer + '.', 'Issued ' + date + '.',
+    expires && 'Listed expiration ' + expires + '.'].filter(Boolean).join(' ');
+  const source = await addLinkedInEvidence(id, title, 'certification-' + entry.id, title + '\n' + summary);
+  records.push({
+    id, kind: 'certificate', path: source.path, title, labels: issuer ? [issuer] : [], summary, date,
+    sortDate: new Date('1 ' + date + ' UTC').toISOString().slice(0, 10), evidenceIds: [id],
+  });
 }
 
 if (records.length !== new Set(records.map(record => record.id)).size) throw new Error('Duplicate portfolio record ID.');

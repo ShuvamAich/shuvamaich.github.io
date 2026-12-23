@@ -38,7 +38,7 @@ function employerBlock(entry, brief) {
     heading: entry.company,
     text: [entry.role, entry.dates].filter(Boolean).join(' · '),
     bullets: brief ? entry.highlights.slice(0, 1) : entry.highlights,
-    sources: entry.sources,
+    sources: brief ? entry.sources.filter(source => !source.id.endsWith(':linkedin')) : entry.sources,
   };
 }
 

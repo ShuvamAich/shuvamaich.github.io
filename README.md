@@ -28,4 +28,4 @@ The Worker's AI binding runs Gemma 4 26B and Llama Guard 3 8B. It accepts reques
 
 The assistant reads education from the website résumé data. The optional Worker secret `PROFILE_BIRTH_DATE` accepts a date in `YYYY-MM-DD` format for answering age questions. The Worker calculates age in the Europe/Berlin time zone and returns only the age.
 
-Career summaries combine the website résumé’s roles and dates with the reviewed CV work history in `assistant/content/cv-work.md`. When the linked CV changes, update the corresponding employer sections in that file. Keep employer headings aligned with the résumé data and keep each bullet limited to a public, source-backed achievement.
+Career summaries combine the website résumé with reviewed work history from the CV and LinkedIn. Update `assistant/content/cv-work.md` when the CV changes and `_data/linkedin.json` when the reviewed LinkedIn details change. Keep employer headings aligned with the résumé and use public, source-backed achievements.

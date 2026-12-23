@@ -1,0 +1,59 @@
+---
+title: LinkedIn profile highlights
+layout: home
+---
+
+{% assign linkedin = site.data.linkedin %}
+{% assign linkedin_profile = site.data.bio.basics.profiles | where: "network", "linkedin" | first %}
+
+<article class="container py-4">
+  <h1 class="display-4">LinkedIn profile highlights</h1>
+  <p>Additional experience, education, skills, and certificates from my LinkedIn profile, reviewed {{ linkedin.reviewed_on | date: "%B %d, %Y" }}.</p>
+  <p><a href="{{ linkedin_profile.url | escape }}">View my LinkedIn profile</a> · <a href="{{ '/resume.html' | relative_url }}">View my résumé</a></p>
+
+  <section class="mt-4" aria-labelledby="linkedin-experience">
+    <h2 id="linkedin-experience">Additional work experience</h2>
+    {% for entry in linkedin.experience %}
+    <section class="mb-3" id="experience-{{ entry.id }}">
+      <h3 class="h5">{{ entry.company | escape }}</h3>
+      {% if entry.role %}<p class="mb-1">{{ entry.role | escape }} · {{ entry.dates | escape }}</p>{% endif %}
+      <ul class="mb-0">
+        {% for highlight in entry.highlights %}<li>{{ highlight | escape }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </section>
+
+  <section class="mt-4" aria-labelledby="linkedin-education">
+    <h2 id="linkedin-education">Additional education</h2>
+    <ul class="list-unstyled">
+      {% for entry in linkedin.education %}
+      <li class="mb-2" id="education-{{ entry.id }}">
+        <strong>{{ entry.institution | escape }}</strong><br>
+        {{ entry.qualification | escape }} · {{ entry.dates | escape }}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="mt-4" aria-labelledby="linkedin-skills">
+    <h2 id="linkedin-skills">Skills listed on LinkedIn</h2>
+    <p>{{ linkedin.skills | join: ", " | escape }}</p>
+  </section>
+
+  <section class="mt-4" aria-labelledby="linkedin-certifications">
+    <h2 id="linkedin-certifications">Additional certificates and courses</h2>
+    <ul class="row row-cols-1 row-cols-md-2 g-3 list-unstyled">
+      {% for entry in linkedin.certifications %}
+      <li class="col" id="certification-{{ entry.id }}">
+        <div class="border rounded p-3 h-100">
+          <strong>{{ entry.title | escape }}</strong>
+          <div class="text-muted">
+            {{ entry.issuer | escape }} · Issued {{ entry.issued | escape }}{% if entry.expires %} · Expires {{ entry.expires | escape }}{% endif %}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+</article>

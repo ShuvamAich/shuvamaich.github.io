@@ -67,7 +67,8 @@ export function contextFor(page: string | null, recent: string[]) {
   };
 }
 
-export const scopeCatalog = content.records.map(({ id, title }) => ({ id, title }));
+export const scopeCatalog = content.records.filter(({ id }) => !id.startsWith('certificate:linkedin-'))
+  .map(({ id, title }) => ({ id, title }));
 export const site = { origin: content.origin, version: content.version };
 export const profile = content.profile;
 
@@ -114,10 +115,10 @@ export function lookup(call: Exclude<ToolCall, { name: 'open_project_page' }>): 
     }
     case 'get_experience': {
       const company = call.company;
+      const terms = new Set(words(call.focus || ''));
       const employers = content.resume.experience.filter(entry =>
         !company || matchesEmployer(entry.title, company) || entry.title.toLowerCase().includes(company.toLowerCase())
-      ).map(entry => pickEvidence([entry.id, entry.id + ':cv']));
-      const terms = new Set(words(call.focus || ''));
+      ).map(({ id }) => pickEvidence(company || terms.size ? [id, id + ':cv', id + ':linkedin'] : [id, id + ':cv']));
       if (company || !terms.size) return employers.flat();
       return employers.map(entries => ({ entries, score: scoreMatch(entries.map(entry => entry.text).join(' '), terms) }))
         .filter(result => result.score > 0).sort((a, b) => b.score - a.score)

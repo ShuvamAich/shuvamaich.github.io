@@ -53,6 +53,7 @@ The corpus is bundled with the Worker. Retrieval uses in-memory records and a lo
 | --- | --- | --- |
 | Website bio and résumé | The published introduction and stated total experience, selected work roles and dates, work descriptions, skills, and education. The education record contains the M.S. in Computer Science with specialization in Artificial Intelligence. | Home page About section and the relevant résumé anchors. [Bio and résumé data](../_data/bio.json) |
 | CV PDF | Reviewed work accomplishments from page 1, curated in Markdown. The build joins each employer heading to an exact company name in the website résumé and assigns paired IDs such as `experience:2` and `experience:2:cv`. | The résumé’s Download CV section. [Curated work history](content/cv-work.md) |
+| LinkedIn profile | Reviewed work highlights, additional education, skills, and certificates. Existing résumé dates and degree titles remain the primary records. The additional skills and certificates are attributed to the LinkedIn profile. | The relevant section on the portfolio’s LinkedIn highlights page. [Reviewed profile data](../_data/linkedin.json), [citation page](../linkedin-profile.html) |
 | Published project and certificate pages | Titles, summaries, labels, dates, and readable extracts grouped by headings. Project results can cite a listing anchor or the full project page. | Project and certificate pages. [Project layout](../_layouts/project.html), [certificate layout](../_layouts/essay.html) |
 
 During the build, Jekyll generates a temporary manifest of published project and essay pages. Node uses Cheerio to extract visible content from marked page bodies, excluding embedded and hidden elements. The build validates source anchors and paths and checks for excluded contact and reference details. It creates these artifacts, then removes the temporary manifest:
@@ -73,9 +74,9 @@ The PDF link is a visitor citation and an editorial source. A maintainer updates
 | `get_project_details(id, focus?)` | Finds a known project ID and returns its summary and up to three sections ranked by matching focus terms. |
 | `get_profile()` | Returns the public bio evidence, including the total stated in the bio. |
 | `get_skills(query?)` | Reads skills from structured résumé categories and filters keywords when a query is supplied. |
-| `get_experience(company?, focus?)` | Reads website and CV passages for a named employer. Without a company, a focus query ranks employers by matching terms and returns the top three matches. Without either filter, it reads the work history. |
-| `get_education()` | Returns structured institutions, degrees, subject areas, dates, and available coursework from the website résumé. |
-| `search_certificates(query?)` | Searches indexed certificate pages or returns a short list when the query is empty. |
+| `get_experience(company?, focus?)` | Reads website, CV, and any LinkedIn passages for a named employer. Without a company, a focus query ranks employers by matching terms and returns the top three matches. Without either filter, it reads the work history. |
+| `get_education()` | Returns institutions, degrees, subject areas, dates, and available coursework from the website résumé, plus additional education from the reviewed LinkedIn profile. |
+| `search_certificates(query?)` | Searches indexed certificate pages and LinkedIn-listed credentials or returns a short list when the query is empty. |
 | `open_project_page(id)` | Resolves a canonical project route from a known ID. The browser presents the action as a clickable link after the request and target are verified. |
 
 ### How MiniSearch fits into RAG
@@ -201,6 +202,8 @@ The automated checks exercise typed calls, ranking, citations, revision, common 
 ### Deployment and operations
 
 GitHub Actions builds Jekyll and generates both assistant artifacts from the same build. After tests pass, it publishes Pages, then deploys the Worker with the saved corpus artifact when configuration is available. The Worker deploy step is skipped if its token is missing, which can leave the live site on two different corpus versions. A Pages-first rollout can also produce a brief mismatch during deployment. [GitHub Actions workflow](../.github/workflows/main.yml)
+
+To refresh the LinkedIn source, update the reviewed fields and date in `_data/linkedin.json` and rebuild both artifacts. The site and Worker read this snapshot at build time. Keep LinkedIn credentials and raw API exports in private storage.
 
 | Setting | Where it belongs and what it does |
 | --- | --- |
