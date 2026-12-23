@@ -31,15 +31,45 @@ A feature ticket gives a QA engineer a starting point. The engineer still has to
 
 The workflow can process a single ticket or poll an issue tracker. It can post the draft back to the source ticket as a comment so a tester can review it alongside the requirements.
 
-## Example using a fictional ticket
+## Example response
 
-**Acceptance criterion.** Standard shipping is free when the merchandise subtotal is at least $50 before tax.
+This example follows the generator’s JSON format using a fictional ticket. The acceptance criterion is that standard shipping is free when the merchandise subtotal is at least $50 before tax.
 
-| Test case | Action | Expected result |
-| --- | --- | --- |
-| Free shipping at the threshold | Put $50.00 of eligible items in the cart and select standard shipping at checkout. | The standard shipping charge is $0.00. |
-| Shipping charge below the threshold | Put $49.99 of eligible items in the cart and select standard shipping at checkout. | The configured standard shipping charge applies. |
-
-The two cases check the exact threshold and the nearest price below it. A reviewer can add cases for discounts or excluded items once the ticket defines how those affect eligibility.
+```json
+{
+  "test_cases": [
+    {
+      "title": "Verify free standard shipping at the $50 threshold",
+      "objective": "Check that a cart at the minimum eligible subtotal qualifies for free shipping.",
+      "preconditions": [
+        "The cart is empty and the test address has a standard shipping rate of $5.99."
+      ],
+      "steps": [
+        "Add eligible items with a merchandise subtotal of $50.00 before tax.",
+        "Open checkout and select standard shipping for the test address.",
+        "Check the shipping line in the order summary."
+      ],
+      "expected_result": "The standard shipping charge is $0.00.",
+      "priority": "High",
+      "category": "Edge Case"
+    },
+    {
+      "title": "Verify the standard shipping charge just below $50",
+      "objective": "Check that a subtotal one cent below the threshold does not qualify for free shipping.",
+      "preconditions": [
+        "The cart is empty and the test address has a standard shipping rate of $5.99."
+      ],
+      "steps": [
+        "Add eligible items with a merchandise subtotal of $49.99 before tax.",
+        "Open checkout and select standard shipping for the test address.",
+        "Check the shipping line in the order summary."
+      ],
+      "expected_result": "The standard shipping charge is $5.99.",
+      "priority": "High",
+      "category": "Edge Case"
+    }
+  ]
+}
+```
 
 [View the project README on GitHub](https://github.com/ShuvamAich/qa-agent-poc/blob/main/README.md)
