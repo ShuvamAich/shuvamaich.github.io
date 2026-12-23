@@ -27,6 +27,14 @@ test('answers profile, education and career questions from published data withou
   await dialog.getByRole('button', { name: 'Send' }).click();
   await expect(dialog.getByText('Shuvam Aich is an ISTQB', { exact: false })).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'About Shuvam Aich' })).toHaveAttribute('href', '/#about');
+  await dialog.getByLabel(question).fill('Where is Shuvam located?');
+  await dialog.getByRole('button', { name: 'Send' }).click();
+  await expect(dialog.getByText('Shuvam Aich is based in Germany.')).toBeVisible();
+  await expect(dialog.getByRole('link', { name: 'Résumé contact information' })).toHaveAttribute('href', '/resume.html#contact');
+  await dialog.getByLabel(question).fill('How can I contact Shuvam?');
+  await dialog.getByRole('button', { name: 'Send' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Email' })).toBeVisible();
+  await expect(dialog.getByRole('heading', { name: 'Phone' })).toBeVisible();
   await dialog.getByLabel(question).fill('How many years of experience does Shuvam have?');
   await dialog.getByRole('button', { name: 'Send' }).click();
   await expect(dialog.getByText('According to his portfolio, Shuvam Aich has five years of experience.')).toBeVisible();

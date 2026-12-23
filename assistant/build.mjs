@@ -16,14 +16,14 @@ const cvWork = await readFile(new URL('./content/cv-work.md', import.meta.url), 
 const origin = new URL(manifest.siteUrl).origin;
 const base = manifest.baseUrl.replace(/\/$/, '');
 const emailPattern = /\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi;
-const privateValues = [
+const excludedContentValues = [
   bio.basics?.email, bio.basics?.phone, bio.basics?.location?.address,
   ...(bio.references || []).map(({ name }) => name?.split(',')[0].trim()),
 ].filter(Boolean).map(value => value.toLocaleLowerCase('en'));
 
 function clean(value) {
   const text = String(value ?? '').replace(emailPattern, '').replace(/\s+/g, ' ').trim();
-  if (privateValues.some(secret => text.toLocaleLowerCase('en').includes(secret))) {
+  if (excludedContentValues.some(value => text.toLocaleLowerCase('en').includes(value))) {
     throw new Error('Excluded résumé data appeared in assistant content.');
   }
   return text;
@@ -66,6 +66,7 @@ async function addLinkedInEvidence(id, title, anchor, text) {
 }
 
 await checkAnchor('/', 'about');
+await checkAnchor('/resume.html', 'contact');
 const name = clean(bio.basics?.name);
 const label = clean(bio.basics?.label);
 const bioSummary = clean(bio.basics?.summary);
@@ -78,8 +79,17 @@ const introduction = firstSentence && /^an?\s/i.test(firstSentence)
 const profile = {
   name, introduction, education: [], experience: [],
   source: { id: 'profile:about', title: 'About ' + name, path: base + '/#about' },
+  contact: {
+    country: clean(bio.basics?.location?.countryCode),
+    email: String(bio.basics?.email ?? '').trim(),
+    phone: String(bio.basics?.phone ?? '').trim(),
+    source: { id: 'profile:contact', title: 'Résumé contact information', path: base + '/resume.html#contact' },
+  },
 };
 addEvidence({ ...profile.source, text: ['# ' + name, '**Role** ' + label, bioSummary].filter(Boolean).join('\n\n') });
+if (profile.contact.country) {
+  addEvidence({ ...profile.contact.source, text: name + ' is based in ' + profile.contact.country + '.' });
+}
 
 for (const item of manifest.pages) {
   if (!/^[a-z0-9-]+$/.test(item.id)) throw new Error('Invalid portfolio record ID.');

@@ -101,7 +101,7 @@ export function lookup(call: Exclude<ToolCall, { name: 'open_project_page' }>): 
       return record ? details(record, call.focus || '') : [];
     }
     case 'get_profile':
-      return pickEvidence([profile.source.id]);
+      return pickEvidence([profile.source.id, profile.contact.source.id]);
     case 'get_skills': {
       const terms = words(call.query || '');
       return content.resume.skills.flatMap(({ id, keywords }) => {

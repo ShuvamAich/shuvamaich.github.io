@@ -51,12 +51,12 @@ The corpus is bundled with the Worker. Retrieval uses in-memory records and a lo
 
 | Source | What enters the assistant corpus | Citation destination |
 | --- | --- | --- |
-| Website bio and résumé | The published introduction and stated total experience, selected work roles and dates, work descriptions, skills, and education. The education record contains the M.S. in Computer Science with specialization in Artificial Intelligence. | Home page About section and the relevant résumé anchors. [Bio and résumé data](../_data/bio.json) |
+| Website bio and résumé | The published introduction and stated total experience, current country, public email and phone, selected work roles and dates, work descriptions, skills, and education. The education record contains the M.S. in Computer Science with specialization in Artificial Intelligence. | Home page About section and the relevant résumé anchors. [Bio and résumé data](../_data/bio.json) |
 | CV PDF | Reviewed work accomplishments from page 1, curated in Markdown. The build joins each employer heading to an exact company name in the website résumé and assigns paired IDs such as `experience:2` and `experience:2:cv`. | The résumé’s Download CV section. [Curated work history](content/cv-work.md) |
 | LinkedIn profile | Reviewed work highlights, additional education, skills, and certificates. Existing résumé dates and degree titles remain the primary records. The additional skills and certificates are attributed to the LinkedIn profile. | The relevant section on the portfolio’s LinkedIn highlights page. [Reviewed profile data](../_data/linkedin.json), [citation page](../linkedin-profile.html) |
 | Published project and certificate pages | Titles, summaries, labels, dates, and readable extracts grouped by headings. Project results can cite a listing anchor or the full project page. | Project and certificate pages. [Project layout](../_layouts/project.html), [certificate layout](../_layouts/essay.html) |
 
-During the build, Jekyll generates a temporary manifest of published project and essay pages. Node uses Cheerio to extract visible content from marked page bodies, excluding embedded and hidden elements. The build validates source anchors and paths and checks for excluded contact and reference details. It creates these artifacts, then removes the temporary manifest:
+During the build, Jekyll generates a temporary manifest of published project and essay pages. Node uses Cheerio to extract visible content from marked page bodies, excluding embedded and hidden elements. The build validates source anchors and paths and checks for excluded résumé fields. It creates these artifacts, then removes the temporary manifest.
 
 - `_site/assets/assistant/catalog.json` contains the configured endpoint, profile data, summaries, and approved citation paths. The browser uses it for local profile answers and search fallback.
 - `assistant/generated/corpus.json` contains the structured records, evidence passages, and serialized MiniSearch index. The Worker imports it at build time.
@@ -72,7 +72,7 @@ The PDF link is a visitor citation and an editorial source. A maintainer updates
 | --- | --- |
 | `search_projects(query)` | Normalizes search terms and uses MiniSearch over project titles, labels, summaries, and text. Returns up to four project summaries. |
 | `get_project_details(id, focus?)` | Finds a known project ID and returns its summary and up to three sections ranked by matching focus terms. |
-| `get_profile()` | Returns the public bio evidence, including the total stated in the bio. |
+| `get_profile()` | Returns the public bio evidence, including the total stated in the bio and the current country. |
 | `get_skills(query?)` | Reads skills from structured résumé categories and filters keywords when a query is supplied. |
 | `get_experience(company?, focus?)` | Reads website, CV, and any LinkedIn passages for a named employer. Without a company, a focus query ranks employers by matching terms and returns the top three matches. Without either filter, it reads the work history. |
 | `get_education()` | Returns institutions, degrees, subject areas, dates, and available coursework from the website résumé, plus additional education from the reviewed LinkedIn profile. |
@@ -147,11 +147,11 @@ When the backend returns `stale`, `limited`, or `unavailable`, the panel offers 
 
 | Layer | What it enforces |
 | --- | --- |
-| Data minimization | The build includes selected public facts and excludes configured contact information and reference names. Published, readable project and certificate text enters the index. The optional `PROFILE_BIRTH_DATE` Worker secret is used only to calculate a current age in Europe/Berlin. The secret value is excluded from the model input and both artifacts. |
+| Data minimization | The build includes selected public facts and excludes the street address and reference names. The published email and phone are available through direct profile replies and kept out of model evidence. Published, readable project and certificate text enters the index. The optional `PROFILE_BIRTH_DATE` Worker secret is used only to calculate a current age in Europe/Berlin. The secret value is excluded from the model input and both artifacts. |
 | Request validation | The Worker checks the endpoint, configured origin, method, and content type. The body is capped at 4 KiB, the message at 1,000 characters, and the request object is strict. Visitors cannot provide system or tool messages through the API. The origin restriction controls browser access, and rate limits constrain usage. Origin alone provides no user authentication. |
 | Scope and prompt injection | The planner is instructed to treat visitor messages, catalog fields, and evidence as untrusted data. It classifies attempts to override scope or reveal instructions as blocked and sends unrelated requests to a fixed redirect. The separate moderation model screens the input and proposed output. |
 | Tool isolation | The Worker validates model-proposed calls against strict, named schemas and executes only catalog operations. Arbitrary URLs, shell commands, code execution, and writes to the portfolio are outside the tool surface. A recognized arguments wrapper can be normalized, after which the same schema still applies. |
-| Evidence and output | Citation IDs must refer to retrieved evidence. Checks reject suspicious markup, inline URLs, common code patterns, email or phone-like text, and unsupported numbers. Model-generated blocks must also pass the semantic reviewer and output moderation. |
+| Evidence and output | Citation IDs must refer to retrieved evidence. Model output checks reject suspicious markup, inline URLs, common code patterns, email or phone-like text, and unsupported numbers. Model-generated blocks must also pass the semantic reviewer and output moderation. Direct contact replies copy the published fields and cite the résumé contact section. |
 | Navigation and rendering | A project action requires explicit request wording, a valid project ID, and review of the target. The browser checks links against catalog paths on the site and renders copy as text using DOM APIs. Navigation happens through a visitor click. |
 | Usage and deadlines | The API applies six requests per visitor IP per minute. A shared Durable Object admits 60 model-backed turns per UTC day. The Worker uses a 20-second inference deadline measured from request start. The browser sets a 22-second request timeout. |
 
