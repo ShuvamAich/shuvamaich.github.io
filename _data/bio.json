@@ -51,22 +51,22 @@
     "work": [
       {
         "company": "SAP SE",
-        "position": "Working Student",
+        "position": "Backend Automation Engineer",
         "website": "",
         "startDate": "2026-08-01",
         "endDate": "Present",
-        "summary": "Backend Automation Engineer",
+        "summary": "Working Student",
         "highlights": [
           "API Automation for Learning Systems"
         ]
       },
       {
         "company": "Mercedes Benz Tech Innovation GmbH",
-        "position": "Working Student",
+        "position": "Automation Engineer",
         "website": "",
         "startDate": "2024-08-01",
         "endDate": "2026-07-31",
-        "summary": "Automation Engineer",
+        "summary": "Working Student",
         "highlights": [
           "UI and API Automation for Vehicle Booking System", 
           "Test data encryption using Crypto-JS",
@@ -75,11 +75,11 @@
       },
       {
         "company": "Allianz Technology SE",
-        "position": "Working Student",
+        "position": "Automation Engineer",
         "website": "",
         "startDate": "2024-01-15",
         "endDate": "2024-07-15",
-        "summary": "Automation Engineer",
+        "summary": "Working Student",
         "highlights": [
           "Automated the Customer Access and Identity Management Portal with Cypress.io using JavaScript and TypeScript.",
           "Integrated with Jenkins, and conducted frontend, backend, multifactor authentication validation while working in an Agile Team"
@@ -102,11 +102,11 @@
       },
       {
         "company": "Purayan",
-        "position": "Front-end Web Development Intern",
+        "position": "Front-end Web Developer and Graphic Designer",
         "website": "",
         "startDate": "2021-03",
         "endDate": "2021-09",
-        "summary": "Web development, video editing, and graphic designing.",
+        "summary": "Intern: Web development, video editing, and graphic designing.",
         "highlights": [
           "Developed the company’s webpage using HTML, CSS, and JavaScript."
         ]
