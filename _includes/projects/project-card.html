@@ -1,9 +1,11 @@
 <div class="card mb-3" id="project-{{ include.page.path | split: '/' | last | split: '.' | first | slugify }}">
   <div class="row g-0">
+    {% if include.page.image %}
     <div class="col-sm-6 col-md-4">
       <img src="{{ site.baseurl }}/{{ include.page.image }}" height="225px" class="rounded-start">
     </div>
-    <div class="col-sm-6 col-md-8">
+    {% endif %}
+    <div class="{% if include.page.image %}col-sm-6 col-md-8{% else %}col-12{% endif %}">
       <div class="card-body">
         <h5 class="card-title">{{ include.page.title }} <small class="text-muted float-end">{{ include.page.display_date }}</small></h5>
         <p class="card-text">{{ include.page.summary }}</p>
